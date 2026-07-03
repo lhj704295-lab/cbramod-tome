@@ -187,7 +187,7 @@ def save_pickle(object, filename):
 TUEV dataset is downloaded from https://isip.piconepress.com/projects/tuh_eeg/html/downloads.shtml
 """
 
-root = "/userhome1/jiangweibang/Datasets/TUH_Event/v2.0.0/edf"
+root = "/home/heat/TUH/TUEV/v2.0.1/edf"
 train_out_dir = os.path.join(root, "processed_train")
 eval_out_dir = os.path.join(root, "processed_eval")
 if not os.path.exists(train_out_dir):
@@ -219,7 +219,7 @@ load_up_objects(
 
 
 #transfer to train, eval, and test
-root = "/share/TUEV/"
+root = "/home/heat/TUH/TUEV/v2.0.1/edf"
 seed = 4523
 np.random.seed(seed)
 

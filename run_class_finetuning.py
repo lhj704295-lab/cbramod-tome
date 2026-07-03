@@ -17,6 +17,7 @@ import torch
 import torch.backends.cudnn as cudnn
 import json
 import os
+import sys
 
 from pathlib import Path
 from collections import OrderedDict
@@ -31,6 +32,18 @@ from utils import NativeScalerWithGradNormCount as NativeScaler
 import utils
 from scipy import interpolate
 import modeling_finetune
+
+# ToMe (Token Merging) — Training-aware fine-tuning support
+_TOME_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ToMe')
+if _TOME_PATH not in sys.path:
+    sys.path.insert(0, _TOME_PATH)
+try:
+    from tome.patch.labram import apply_patch as apply_tome_patch
+    from tome.patch.labram import apply_patch_spatial_fast as apply_spatial_fast_tome_patch
+    from tome.patch.labram import _LABRAM_CH_ORDER
+    _TOME_AVAILABLE = True
+except ImportError:
+    _TOME_AVAILABLE = False
 
 def get_args():
     parser = argparse.ArgumentParser('LaBraM fine-tuning and evaluation script for EEG classification', add_help=False)
@@ -174,6 +187,23 @@ def get_args():
     parser.add_argument('--dataset', default='TUAB', type=str,
                         help='dataset: TUAB | TUEV')
 
+    # ToMe (Token Merging) parameters
+    parser.add_argument('--tome_r', default=0, type=int,
+                        help='ToMe: number of tokens to merge per Transformer block '
+                             '(0 = disabled). Training-aware application: the model '
+                             'is fine-tuned with token merging active so it adapts '
+                             'to the reduced token count.')
+
+    # Spatial Fast ToMe parameters
+    parser.add_argument('--spatial_tome_schedule', default=None, type=str,
+                        help='Spatial Fast ToMe: 레이어별 r 스케줄 (쉼표 구분, 12개 정수). '
+                             '예: "0,0,6,6,6,6,6,6,6,6,6,6" (TUEV 권장) '
+                             '또는 "0,0,8,8,8,8,8,8,8,8,8,8" (TUAB 권장). '
+                             'tome_r=0이고 이 옵션이 지정된 경우에만 활성화.')
+    parser.add_argument('--spatial_tome_alpha', default=0.3, type=float,
+                        help='Spatial Fast ToMe CLS attention 가중치 (default=0.3). '
+                             '1-alpha = spatial importance 가중치.')
+
     known_args, _ = parser.parse_known_args()
 
     if known_args.enable_deepspeed:
@@ -212,19 +242,21 @@ def get_models(args):
 
 def get_dataset(args):
     if args.dataset == 'TUAB':
-        train_dataset, test_dataset, val_dataset = utils.prepare_TUAB_dataset("path/to/TUAB")
+        train_dataset, test_dataset, val_dataset = utils.prepare_TUAB_dataset("/home/heat/TUH/TUAB/v3.0.1/edf/processed")
         ch_names = ['EEG FP1', 'EEG FP2-REF', 'EEG F3-REF', 'EEG F4-REF', 'EEG C3-REF', 'EEG C4-REF', 'EEG P3-REF', 'EEG P4-REF', 'EEG O1-REF', 'EEG O2-REF', 'EEG F7-REF', \
                     'EEG F8-REF', 'EEG T3-REF', 'EEG T4-REF', 'EEG T5-REF', 'EEG T6-REF', 'EEG A1-REF', 'EEG A2-REF', 'EEG FZ-REF', 'EEG CZ-REF', 'EEG PZ-REF', 'EEG T1-REF', 'EEG T2-REF']
         ch_names = [name.split(' ')[-1].split('-')[0] for name in ch_names]
         args.nb_classes = 1
         metrics = ["pr_auc", "roc_auc", "accuracy", "balanced_accuracy"]
     elif args.dataset == 'TUEV':
-        train_dataset, test_dataset, val_dataset = utils.prepare_TUEV_dataset("path/to/TUEV")
+        train_dataset, test_dataset, val_dataset = utils.prepare_TUEV_dataset("/home/heat/TUH/TUEV/v2.0.1/edf/processed")
         ch_names = ['EEG FP1-REF', 'EEG FP2-REF', 'EEG F3-REF', 'EEG F4-REF', 'EEG C3-REF', 'EEG C4-REF', 'EEG P3-REF', 'EEG P4-REF', 'EEG O1-REF', 'EEG O2-REF', 'EEG F7-REF', \
                     'EEG F8-REF', 'EEG T3-REF', 'EEG T4-REF', 'EEG T5-REF', 'EEG T6-REF', 'EEG A1-REF', 'EEG A2-REF', 'EEG FZ-REF', 'EEG CZ-REF', 'EEG PZ-REF', 'EEG T1-REF', 'EEG T2-REF']
         ch_names = [name.split(' ')[-1].split('-')[0] for name in ch_names]
         args.nb_classes = 6
         metrics = ["accuracy", "balanced_accuracy", "cohen_kappa", "f1_weighted"]
+    else:
+        raise ValueError(f"Unknown dataset: {args.dataset}")
     return train_dataset, test_dataset, val_dataset, ch_names, metrics
 
 
@@ -371,6 +403,41 @@ def main(args, ds_init):
         utils.load_state_dict(model, checkpoint_model, prefix=args.model_prefix)
 
     model.to(device)
+
+    # ── ToMe / Spatial Fast ToMe: apply BEFORE ModelEma and DDP ─────────────
+    # Compute token count from first sample (C channels × T//200 patches + 1 CLS)
+    _x0, _ = dataset_train[0]
+    _C, _T = _x0.shape
+    n_tokens = 1 + _C * (_T // 200)
+
+    if args.tome_r > 0:
+        # 표준 ToMe (bipartite matching + merge_wavg)
+        if not _TOME_AVAILABLE:
+            raise RuntimeError("ToMe library not found.")
+        apply_tome_patch(model, prop_attn=False)
+        model.r = args.tome_r
+        print(f"[ToMe] r={args.tome_r}, prop_attn=False  "
+              f"(tokens: {n_tokens} → ~{max(n_tokens - args.tome_r * 12, 1)})")
+
+    elif args.spatial_tome_schedule is not None:
+        # Spatial Fast ToMe (10-20 montage prior + CLS attention)
+        if not _TOME_AVAILABLE:
+            raise RuntimeError("ToMe library not found.")
+        sched = [int(x) for x in args.spatial_tome_schedule.split(',')]
+        if len(sched) != 12:
+            raise ValueError("--spatial_tome_schedule 은 정확히 12개 정수여야 합니다.")
+        apply_spatial_fast_tome_patch(
+            model,
+            ch_names=_LABRAM_CH_ORDER,
+            alpha=args.spatial_tome_alpha,
+        )
+        model.r = sched
+        n_rem = n_tokens
+        for r_i in sched:
+            n_rem -= min(r_i, (n_rem - 1) // 2)
+        print(f"[Spatial Fast ToMe] schedule={sched}  α={args.spatial_tome_alpha}  "
+              f"(tokens: {n_tokens} → ~{n_rem})")
+    # ──────────────────────────────────────────────────────────────────────────
 
     model_ema = None
     if args.model_ema:

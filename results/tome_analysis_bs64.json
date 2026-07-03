@@ -1,0 +1,247 @@
+{
+  "config": {
+    "datasets": [
+      "TUEV",
+      "TUAB"
+    ],
+    "tome_r_list": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ],
+    "batch_size": 64,
+    "warmup_batches": 10,
+    "prop_attn": true,
+    "model": "labram_base_patch200_200",
+    "device": "cuda",
+    "seed": 0
+  },
+  "results": {
+    "TUEV": [
+      {
+        "r": 0,
+        "n_tokens_initial": 116,
+        "n_tokens_final": 116,
+        "token_reduction_pct": 0.0,
+        "metrics": {
+          "accuracy": 0.812577,
+          "balanced_accuracy": 0.659653,
+          "cohen_kappa": 0.644125,
+          "f1_weighted": 0.82339
+        },
+        "speed": {
+          "total_gpu_ms": 6990.11,
+          "ms_per_sample": 0.247,
+          "throughput": 4049.3,
+          "batch_ms_mean": 15.78,
+          "batch_ms_std": 2.26,
+          "batch_ms_min": 14.82,
+          "batch_ms_max": 31.24,
+          "peak_gpu_mb": 139.6
+        }
+      },
+      {
+        "r": 2,
+        "n_tokens_initial": 116,
+        "n_tokens_final": 92,
+        "token_reduction_pct": 20.9,
+        "metrics": {
+          "accuracy": 0.811765,
+          "balanced_accuracy": 0.663969,
+          "cohen_kappa": 0.64287,
+          "f1_weighted": 0.822427
+        },
+        "speed": {
+          "total_gpu_ms": 9184.95,
+          "ms_per_sample": 0.3245,
+          "throughput": 3081.7,
+          "batch_ms_mean": 20.73,
+          "batch_ms_std": 6.77,
+          "batch_ms_min": 16.51,
+          "batch_ms_max": 49.63,
+          "peak_gpu_mb": 138.0
+        }
+      },
+      {
+        "r": 4,
+        "n_tokens_initial": 116,
+        "n_tokens_final": 68,
+        "token_reduction_pct": 41.7,
+        "metrics": {
+          "accuracy": 0.812507,
+          "balanced_accuracy": 0.655206,
+          "cohen_kappa": 0.642078,
+          "f1_weighted": 0.823143
+        },
+        "speed": {
+          "total_gpu_ms": 9553.54,
+          "ms_per_sample": 0.3375,
+          "throughput": 2962.8,
+          "batch_ms_mean": 21.57,
+          "batch_ms_std": 7.59,
+          "batch_ms_min": 14.78,
+          "batch_ms_max": 45.63,
+          "peak_gpu_mb": 135.3
+        }
+      },
+      {
+        "r": 6,
+        "n_tokens_initial": 116,
+        "n_tokens_final": 44,
+        "token_reduction_pct": 62.6,
+        "metrics": {
+          "accuracy": 0.808974,
+          "balanced_accuracy": 0.641036,
+          "cohen_kappa": 0.63387,
+          "f1_weighted": 0.819636
+        },
+        "speed": {
+          "total_gpu_ms": 8963.53,
+          "ms_per_sample": 0.3167,
+          "throughput": 3157.8,
+          "batch_ms_mean": 20.23,
+          "batch_ms_std": 6.57,
+          "batch_ms_min": 14.93,
+          "batch_ms_max": 50.06,
+          "peak_gpu_mb": 132.9
+        }
+      },
+      {
+        "r": 8,
+        "n_tokens_initial": 116,
+        "n_tokens_final": 20,
+        "token_reduction_pct": 83.5,
+        "metrics": {
+          "accuracy": 0.80809,
+          "balanced_accuracy": 0.625621,
+          "cohen_kappa": 0.627175,
+          "f1_weighted": 0.817091
+        },
+        "speed": {
+          "total_gpu_ms": 7631.43,
+          "ms_per_sample": 0.2696,
+          "throughput": 3709.0,
+          "batch_ms_mean": 17.23,
+          "batch_ms_std": 1.04,
+          "batch_ms_min": 14.99,
+          "batch_ms_max": 34.73,
+          "peak_gpu_mb": 130.5
+        }
+      }
+    ],
+    "TUAB": [
+      {
+        "r": 0,
+        "n_tokens_initial": 231,
+        "n_tokens_final": 231,
+        "token_reduction_pct": 0.0,
+        "metrics": {
+          "pr_auc": 0.826592,
+          "roc_auc": 0.8534,
+          "accuracy": 0.793829,
+          "balanced_accuracy": 0.789886
+        },
+        "speed": {
+          "total_gpu_ms": 19994.92,
+          "ms_per_sample": 0.5412,
+          "throughput": 1847.7,
+          "batch_ms_mean": 34.59,
+          "batch_ms_std": 0.34,
+          "batch_ms_min": 28.52,
+          "batch_ms_max": 37.43,
+          "peak_gpu_mb": 336.4
+        }
+      },
+      {
+        "r": 2,
+        "n_tokens_initial": 231,
+        "n_tokens_final": 207,
+        "token_reduction_pct": 10.4,
+        "metrics": {
+          "pr_auc": 0.826754,
+          "roc_auc": 0.853721,
+          "accuracy": 0.794397,
+          "balanced_accuracy": 0.790595
+        },
+        "speed": {
+          "total_gpu_ms": 23405.82,
+          "ms_per_sample": 0.6335,
+          "throughput": 1578.5,
+          "batch_ms_mean": 40.49,
+          "batch_ms_std": 1.08,
+          "batch_ms_min": 19.7,
+          "batch_ms_max": 46.55,
+          "peak_gpu_mb": 374.0
+        }
+      },
+      {
+        "r": 4,
+        "n_tokens_initial": 231,
+        "n_tokens_final": 183,
+        "token_reduction_pct": 20.9,
+        "metrics": {
+          "pr_auc": 0.826651,
+          "roc_auc": 0.853483,
+          "accuracy": 0.792529,
+          "balanced_accuracy": 0.788849
+        },
+        "speed": {
+          "total_gpu_ms": 22543.52,
+          "ms_per_sample": 0.6102,
+          "throughput": 1638.8,
+          "batch_ms_mean": 39.0,
+          "batch_ms_std": 1.68,
+          "batch_ms_min": 17.46,
+          "batch_ms_max": 51.48,
+          "peak_gpu_mb": 369.2
+        }
+      },
+      {
+        "r": 6,
+        "n_tokens_initial": 231,
+        "n_tokens_final": 159,
+        "token_reduction_pct": 31.3,
+        "metrics": {
+          "pr_auc": 0.824114,
+          "roc_auc": 0.851874,
+          "accuracy": 0.79188,
+          "balanced_accuracy": 0.788166
+        },
+        "speed": {
+          "total_gpu_ms": 21060.52,
+          "ms_per_sample": 0.5701,
+          "throughput": 1754.2,
+          "batch_ms_mean": 36.44,
+          "batch_ms_std": 1.28,
+          "batch_ms_min": 18.01,
+          "batch_ms_max": 55.26,
+          "peak_gpu_mb": 363.4
+        }
+      },
+      {
+        "r": 8,
+        "n_tokens_initial": 231,
+        "n_tokens_final": 135,
+        "token_reduction_pct": 41.7,
+        "metrics": {
+          "pr_auc": 0.826093,
+          "roc_auc": 0.851649,
+          "accuracy": 0.791744,
+          "balanced_accuracy": 0.788062
+        },
+        "speed": {
+          "total_gpu_ms": 19634.66,
+          "ms_per_sample": 0.5315,
+          "throughput": 1881.6,
+          "batch_ms_mean": 33.97,
+          "batch_ms_std": 0.88,
+          "batch_ms_min": 17.0,
+          "batch_ms_max": 45.11,
+          "peak_gpu_mb": 358.6
+        }
+      }
+    ]
+  }
+}

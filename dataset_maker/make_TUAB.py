@@ -87,7 +87,9 @@ if __name__ == "__main__":
     TUAB dataset is downloaded from https://isip.piconepress.com/projects/tuh_eeg/html/downloads.shtml
     """
     # root to abnormal dataset
-    root = "/userhome1/jiangweibang/Datasets/TUH_Abnormal/v3.0.0/edf/"
+    #root = "/userhome1/jiangweibang/Datasets/TUH_Abnormal/v3.0.0/edf/"
+    root = "/home/heat/TUH/TUAB/v3.0.1/edf/"
+
     channel_std = "01_tcp_ar"
 
     # train, val abnormal subjects

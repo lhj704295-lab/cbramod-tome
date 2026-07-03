@@ -1,0 +1,395 @@
+{
+  "config": {
+    "datasets": [
+      "TUEV",
+      "TUAB"
+    ],
+    "tome_r_list": [
+      0,
+      4,
+      8
+    ],
+    "batch_size": 128,
+    "warmup_batches": 10,
+    "prop_attn": true,
+    "model": "labram_base_patch200_200",
+    "device": "cuda",
+    "seed": 0
+  },
+  "results": {
+    "TUEV": [
+      {
+        "label": "기준 (r=0)",
+        "r": 0,
+        "r_schedule": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "n_tokens_initial": 116,
+        "n_tokens_final": 116,
+        "token_reduction_pct": 0.0,
+        "metrics": {
+          "accuracy": 0.812577,
+          "balanced_accuracy": 0.659653,
+          "cohen_kappa": 0.644125,
+          "f1_weighted": 0.82339
+        },
+        "speed": {
+          "total_gpu_ms": 6412.51,
+          "ms_per_sample": 0.2266,
+          "throughput": 4414.0,
+          "batch_ms_mean": 28.89,
+          "batch_ms_std": 0.28,
+          "batch_ms_min": 25.28,
+          "batch_ms_max": 29.6,
+          "peak_gpu_mb": 240.5
+        }
+      },
+      {
+        "label": "r=4 [증가형+1.0]",
+        "r": 4,
+        "r_schedule": [
+          0,
+          0,
+          1,
+          2,
+          2,
+          3,
+          4,
+          5,
+          5,
+          6,
+          7,
+          8
+        ],
+        "n_tokens_initial": 116,
+        "n_tokens_final": 73,
+        "token_reduction_pct": 37.4,
+        "metrics": {
+          "accuracy": 0.809716,
+          "balanced_accuracy": 0.664791,
+          "cohen_kappa": 0.639501,
+          "f1_weighted": 0.821689
+        },
+        "speed": {
+          "total_gpu_ms": 6752.57,
+          "ms_per_sample": 0.2386,
+          "throughput": 4191.7,
+          "batch_ms_mean": 30.42,
+          "batch_ms_std": 1.2,
+          "batch_ms_min": 19.17,
+          "batch_ms_max": 38.05,
+          "peak_gpu_mb": 250.6
+        }
+      },
+      {
+        "label": "r=8 [증가형+1.0]",
+        "r": 8,
+        "r_schedule": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          13,
+          14,
+          16
+        ],
+        "n_tokens_initial": 116,
+        "n_tokens_final": 25,
+        "token_reduction_pct": 79.1,
+        "metrics": {
+          "accuracy": 0.815121,
+          "balanced_accuracy": 0.648291,
+          "cohen_kappa": 0.643575,
+          "f1_weighted": 0.823661
+        },
+        "speed": {
+          "total_gpu_ms": 6260.37,
+          "ms_per_sample": 0.2212,
+          "throughput": 4521.3,
+          "batch_ms_mean": 28.2,
+          "batch_ms_std": 3.05,
+          "batch_ms_min": 17.3,
+          "batch_ms_max": 43.66,
+          "peak_gpu_mb": 250.4
+        }
+      },
+      {
+        "label": "커스텀 [0×4→4×4→6×4]",
+        "r": 6,
+        "r_schedule": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          4,
+          4,
+          4,
+          6,
+          6,
+          6,
+          6
+        ],
+        "n_tokens_initial": 116,
+        "n_tokens_final": 76,
+        "token_reduction_pct": 34.8,
+        "metrics": {
+          "accuracy": 0.812542,
+          "balanced_accuracy": 0.660244,
+          "cohen_kappa": 0.642484,
+          "f1_weighted": 0.823096
+        },
+        "speed": {
+          "total_gpu_ms": 6683.23,
+          "ms_per_sample": 0.2361,
+          "throughput": 4235.2,
+          "batch_ms_mean": 30.1,
+          "batch_ms_std": 1.8,
+          "batch_ms_min": 14.08,
+          "batch_ms_max": 41.52,
+          "peak_gpu_mb": 243.7
+        }
+      },
+      {
+        "label": "커스텀 [0×4→4×4→8×4]",
+        "r": 8,
+        "r_schedule": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          4,
+          4,
+          4,
+          8,
+          8,
+          8,
+          8
+        ],
+        "n_tokens_initial": 116,
+        "n_tokens_final": 68,
+        "token_reduction_pct": 41.7,
+        "metrics": {
+          "accuracy": 0.814238,
+          "balanced_accuracy": 0.658899,
+          "cohen_kappa": 0.644496,
+          "f1_weighted": 0.824084
+        },
+        "speed": {
+          "total_gpu_ms": 6584.17,
+          "ms_per_sample": 0.2326,
+          "throughput": 4298.9,
+          "batch_ms_mean": 29.66,
+          "batch_ms_std": 1.52,
+          "batch_ms_min": 13.9,
+          "batch_ms_max": 41.84,
+          "peak_gpu_mb": 243.7
+        }
+      }
+    ],
+    "TUAB": [
+      {
+        "label": "기준 (r=0)",
+        "r": 0,
+        "r_schedule": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "n_tokens_initial": 231,
+        "n_tokens_final": 231,
+        "token_reduction_pct": 0.0,
+        "metrics": {
+          "pr_auc": 0.826593,
+          "roc_auc": 0.8534,
+          "accuracy": 0.793829,
+          "balanced_accuracy": 0.789886
+        },
+        "speed": {
+          "total_gpu_ms": 19509.01,
+          "ms_per_sample": 0.5281,
+          "throughput": 1893.7,
+          "batch_ms_mean": 67.51,
+          "batch_ms_std": 0.29,
+          "batch_ms_min": 67.03,
+          "batch_ms_max": 71.31,
+          "peak_gpu_mb": 624.7
+        }
+      },
+      {
+        "label": "r=4 [증가형+1.0]",
+        "r": 4,
+        "r_schedule": [
+          0,
+          0,
+          1,
+          2,
+          2,
+          3,
+          4,
+          5,
+          5,
+          6,
+          7,
+          8
+        ],
+        "n_tokens_initial": 231,
+        "n_tokens_final": 188,
+        "token_reduction_pct": 18.7,
+        "metrics": {
+          "pr_auc": 0.82678,
+          "roc_auc": 0.853426,
+          "accuracy": 0.793747,
+          "balanced_accuracy": 0.789637
+        },
+        "speed": {
+          "total_gpu_ms": 21720.15,
+          "ms_per_sample": 0.5879,
+          "throughput": 1701.0,
+          "batch_ms_mean": 75.16,
+          "batch_ms_std": 1.59,
+          "batch_ms_min": 48.24,
+          "batch_ms_max": 75.98,
+          "peak_gpu_mb": 719.4
+        }
+      },
+      {
+        "label": "r=8 [증가형+1.0]",
+        "r": 8,
+        "r_schedule": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          13,
+          14,
+          16
+        ],
+        "n_tokens_initial": 231,
+        "n_tokens_final": 140,
+        "token_reduction_pct": 39.6,
+        "metrics": {
+          "pr_auc": 0.827884,
+          "roc_auc": 0.853365,
+          "accuracy": 0.793775,
+          "balanced_accuracy": 0.789485
+        },
+        "speed": {
+          "total_gpu_ms": 20554.49,
+          "ms_per_sample": 0.5564,
+          "throughput": 1797.4,
+          "batch_ms_mean": 71.12,
+          "batch_ms_std": 1.5,
+          "batch_ms_min": 45.71,
+          "batch_ms_max": 71.82,
+          "peak_gpu_mb": 717.8
+        }
+      },
+      {
+        "label": "커스텀 [0×4→4×4→6×4]",
+        "r": 6,
+        "r_schedule": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          4,
+          4,
+          4,
+          6,
+          6,
+          6,
+          6
+        ],
+        "n_tokens_initial": 231,
+        "n_tokens_final": 191,
+        "token_reduction_pct": 17.4,
+        "metrics": {
+          "pr_auc": 0.826617,
+          "roc_auc": 0.853271,
+          "accuracy": 0.793802,
+          "balanced_accuracy": 0.789747
+        },
+        "speed": {
+          "total_gpu_ms": 21314.03,
+          "ms_per_sample": 0.5769,
+          "throughput": 1733.4,
+          "batch_ms_mean": 73.75,
+          "batch_ms_std": 1.57,
+          "batch_ms_min": 47.37,
+          "batch_ms_max": 74.52,
+          "peak_gpu_mb": 706.7
+        }
+      },
+      {
+        "label": "커스텀 [0×4→4×4→8×4]",
+        "r": 8,
+        "r_schedule": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          4,
+          4,
+          4,
+          8,
+          8,
+          8,
+          8
+        ],
+        "n_tokens_initial": 231,
+        "n_tokens_final": 183,
+        "token_reduction_pct": 20.9,
+        "metrics": {
+          "pr_auc": 0.82656,
+          "roc_auc": 0.853243,
+          "accuracy": 0.793612,
+          "balanced_accuracy": 0.789579
+        },
+        "speed": {
+          "total_gpu_ms": 21220.56,
+          "ms_per_sample": 0.5744,
+          "throughput": 1741.0,
+          "batch_ms_mean": 73.43,
+          "batch_ms_std": 1.56,
+          "batch_ms_min": 47.2,
+          "batch_ms_max": 74.28,
+          "peak_gpu_mb": 706.7
+        }
+      }
+    ]
+  }
+}
